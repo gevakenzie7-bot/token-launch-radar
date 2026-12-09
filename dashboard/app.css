@@ -1,4 +1,4 @@
-/* Token Radar's plain theme. The five palette values, two radii and two families are the whole style;
+/* Token Radar's plain theme, radar-2. The five palette values, two radii and two families are the whole style;
    everything else is spacing, a hairline and a type step. */
 :root {
   --canvas: #f2f5f3;
@@ -70,6 +70,12 @@ a { color: var(--accent); }
   background: var(--surface); min-width: 180px;
 }
 .field input { min-width: 280px; }
+/* Radar-2 watchlist-only toggle: a plain button in a field, pressed state is dark like the tabs. */
+.field > button {
+  min-height: 36px; padding: 0 var(--step-3); border: 1px solid var(--border); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--muted); white-space: nowrap;
+}
+.field > button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .tabs { display: flex; gap: var(--step-1); padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface); }
 .tabs button { min-height: 30px; padding: 0 var(--step-3); border: 0; border-radius: 6px; background: transparent; color: var(--muted); }
 .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }

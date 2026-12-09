@@ -18,11 +18,11 @@ The starter's flat 0.25x TVL multiple is replaced by a category-calibrated multi
 implied = round(tvl_usd × category_multiple × growth_mult × maturity_mult × breadth_mult)
 ```
 
-The board has 226 rows in this snapshot: all 40 watchlist protocols plus the top rankable pre-token protocols below the floor (up to 260), by implied value. Each row gets a 7-step farm plan, including a risk-limit step.
+The board has 226 rows in this snapshot: all 40 watchlist protocols plus 186 rankable pre-token protocols below the floor, by implied value. Each row gets a 7-step farm plan, including a risk-limit step.
 
 ## Dashboard
 
-A static dashboard (`dashboard/`) with a sortable, searchable, filterable board, a watchlist-only toggle, a category-multiples table, a live-token view, and a detail dialog showing the full model breakdown and farm plan. No network: all data is in `data.js`.
+A static dashboard (`dashboard/`) with a sortable, searchable, filterable board, a watchlist-only toggle, a category-multiples table, a live-token view, and a detail dialog showing the full model breakdown — including the category and breadth multipliers — and farm plan. No network: all data is in `data.js`.
 
 ## Run
 
@@ -35,3 +35,4 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.js
 - Category multiples are computed from the snapshot, never hard-coded per protocol name.
 - No protocol name is ever special-cased; the same function scores every row.
 - Live-token protocols are set aside with their market caps shown, never mixed into the pre-token ranking.
+- Screenshots are rendered from the board data itself: the board, a detail view, and a filtered view.
