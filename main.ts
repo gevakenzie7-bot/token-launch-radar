@@ -3,6 +3,8 @@
 // chain-breadth factor, up to 260 early rows, 7-step farm plans with a risk step.
 // The board is validated by boardIssue() before anything is written, so a
 // ranking that misses the watchlist or is out of order never reaches /output.
+// Radar-2 note: the category multiple is recomputed from the snapshot on
+// every run, so the same code scores a new snapshot without any code change.
 //
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores every
 // pre-token protocol with the model in lib/model.ts, writes the ranked board to /output/board.json, and

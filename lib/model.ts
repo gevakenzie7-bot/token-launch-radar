@@ -63,7 +63,9 @@ export const MODEL: ModelConstants = {
   unknown_age_days: 365,
 };
 
-/** The model's version label: the dashboard names it and the rules quote it. */
+/** The model's version label: the dashboard names it and the rules quote it.
+ * Radar-2 calibrates the base multiple per category from live-token
+ * protocols in the snapshot, instead of the starter's flat 0.25x. */
 export const MODEL_VERSION = 'radar-2';
 
 /** How many pre-token protocols below the watchlist floor the early radar carries, by TVL. */
