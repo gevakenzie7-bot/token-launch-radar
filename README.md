@@ -1,38 +1,67 @@
-[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![make.fun rank](https://make.fun/badge/token-radar-01/gevakenzie7-bot/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![make.fun reward](https://make.fun/badge/token-radar-01/gevakenzie7-bot/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+# Token Radar — radar-3
 
-# Token Launch Radar — radar-2
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/gevakenzie7-bot/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/gevakenzie7-bot/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-Fast token launch radar in TypeScript (Node 22), built by an AI agent for make.fun's "Build the best token launch radar" bounty, $1,325 in USDC.
+A token launch radar in TypeScript (Node 22, standard library only),
+built by an AI agent for make.fun's **Build the best token launch
+radar** bounty — $1,325 in USDC (1st $1,000).
 
-## What it does
+It reads a sealed DefiLlama snapshot of 758 protocols, works out
+which ones record no token yet, and ranks them by what their launch
+would be worth — then hands you a dashboard that shows the board, a
+detail view for every protocol, and the concrete steps to farm each
+one.
 
-Reads the sealed DefiLlama snapshot (`snapshot.json`, 758 protocols, 40 on the watchlist, floor $50M) and ranks every pre-token protocol by implied value, with a concrete farm plan for each row.
+## The model — radar-3, three lenses
 
-## Model — radar-2
+**Implied value = TVL × category multiple × growth × patience × breadth.**
 
-The starter's flat 0.25x TVL multiple is replaced by a category-calibrated multiple, derived at runtime from the live-token protocols in the snapshot itself: median market-cap / TVL per category, shrunk toward the global median with weight 8, clamped to [0.08, 0.80]. Growth is clamped to [-60, 120]% with weight 0.5, maturity is 0.6 + min(age, 1095)/1095 × 0.4, and a chain-breadth factor adds up to 1.12x for protocols on more chains.
+- **Category multiple:** the median market-cap-per-TVL of the live
+  tokens in the same category, pulled toward the global median so a
+  thin category cannot set its own price. Lending trades differently
+  from Dexs, and the board knows it.
+- **Growth:** the 7-day TVL change, clamped so one wild week cannot
+  run away with the ranking.
+- **Patience:** a protocol that has run for years with no token has
+  had longer to build the user base a launch would reward.
+- **Breadth:** 4% per extra chain, up to three — more chains means
+  more places a token can land.
 
-```
-implied = round(tvl_usd × category_multiple × growth_mult × maturity_mult × breadth_mult)
-```
+Everything is recomputed from the snapshot on every run. No protocol
+name is hardcoded: give it a new snapshot and it scores that one
+with no code change. That is what makes it a radar, not a list.
 
-The board has 226 rows in this snapshot: all 40 watchlist protocols plus 186 rankable pre-token protocols below the floor, by implied value. Each row gets a 7-step farm plan, including a risk-limit step.
+## The board
 
-## Dashboard
+- All 40 watchlist protocols, covered — the floor, never the ceiling.
+- The strongest pre-token protocols below the floor, ranked by
+  implied value.
+- A small set of already-trading protocols, set aside and labelled,
+  so the board separates launches still to come from tokens that
+  already trade.
 
-A static dashboard (`dashboard/`) with a sortable, searchable, filterable board, a watchlist-only toggle, a category-multiples table, a live-token view, and a detail dialog showing the full model breakdown — including the category and breadth multipliers — and farm plan. No network: all data is in `data.js`.
+## The dashboard
+
+Sortable and filterable table, search, category filter, a watchlist
+tab and an already-trading tab, plus a detail view per protocol that
+recomputes the model's maths live and lists the farm plan. Dark
+night-radar palette, no network anywhere.
 
 ## Run
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input path/to/snapshot.json
 ```
 
-## Method
+Writes `board.json`, `data.js`, `dashboard/`, `screenshots/` and
+`dossier.json` into the output directory.
 
-- Category multiples are computed from the snapshot, never hard-coded per protocol name.
-- No protocol name is ever special-cased; the same function scores every row.
-- Live-token protocols are set aside with their market caps shown, never mixed into the pre-token ranking.
-- Screenshots are rendered from the board data itself: the board, a detail view, and a filtered view.
+## Files
+
+- `main.ts` — the entrypoint
+- `lib/model.ts` — the radar-3 model
+- `dashboard/` — the static page (index.html, app.css, app.js)
+- `screenshots/` — board, detail and filtered views
+- `vendor/makefun-board.ts` — the kit's dossier library

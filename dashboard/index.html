@@ -3,13 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Token Radar radar-2: pre-token protocols ranked by implied value, with farm plans.">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<meta name="description" content="Token Radar radar-3: every pre-token protocol ranked by what its launch would be worth, with the steps to farm each one.">
+<title>Token Radar — which launch is worth farming next?</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="tagline">Which token launch is worth farming next — ranked by what it would be worth, not by TVL alone.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<main>
+  <section class="story" id="story"></section>
+
+  <section class="controls">
+    <label class="search">Search
+      <input id="q" type="search" placeholder="protocol name or slug…" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <div class="tabs" role="tablist">
+      <button id="tab-all" class="tab active" type="button">All rows</button>
+      <button id="tab-watch" class="tab" type="button">Watchlist only</button>
+      <button id="tab-live" class="tab" type="button">Already trading</button>
+    </div>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <table class="board">
+    <thead>
+      <tr>
+        <th><button data-sort="rank" type="button">Rank</button></th>
+        <th><button data-sort="name" type="button">Protocol</button></th>
+        <th><button data-sort="category" type="button">Category</button></th>
+        <th><button data-sort="tvl" type="button">TVL</button></th>
+        <th><button data-sort="growth" type="button">7d</button></th>
+        <th><button data-sort="value" type="button">Implied value</button></th>
+        <th>Kind</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section class="model" id="model"></section>
+</main>
+
+<dialog id="detail"></dialog>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
